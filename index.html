@@ -238,28 +238,44 @@
   .video-section-overlay{
     position:absolute; inset:0; z-index:1; background:rgba(0,0,0,0.5);
   }
-  .video-section > .section-head, .video-section > .card-grid{position:relative; z-index:2;}
+  .video-section > .section-head, .video-section > .experience-list{position:relative; z-index:2;}
+  .video-section > .section-head{
+    background:rgba(0,0,0,0.7); border-radius:var(--radius-lg); padding:32px 36px;
+  }
+  .video-section > .experience-list{
+    background:rgba(0,0,0,0.7); border-radius:var(--radius-lg); padding:12px 32px; margin-top:0;
+  }
 
   /* ================= SERVICES ================= */
-  .card-grid{
-    max-width:1200px; margin:0 auto; display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:18px; padding:0 32px;
+  .experience-list{max-width:1100px; margin:0 auto; padding:0 32px;}
+  .experience-row{
+    display:flex; align-items:center; justify-content:space-between; gap:36px;
+    padding:32px 4px; border-top:1px solid rgba(245,242,234,0.16);
+    text-decoration:none; color:inherit; transition:padding-left .25s ease, background .25s ease;
   }
-  .service-card{
-    background:var(--card-bg); border:1px solid var(--line); border-radius:var(--radius-lg);
-    overflow:hidden; display:flex; flex-direction:column;
-    transition:transform .15s;
+  .experience-list a.experience-row:last-child{border-bottom:1px solid rgba(245,242,234,0.16);}
+  .experience-row:hover{padding-left:16px; background:rgba(255,255,255,0.03);}
+  .experience-row-left{display:flex; align-items:center; gap:26px; min-width:0; flex:1;}
+  .experience-num{font-size:14px; font-weight:800; color:var(--accent); min-width:28px; flex-shrink:0;}
+  .experience-row-text h3{
+    font-size:clamp(19px,2.6vw,27px); font-weight:800; letter-spacing:-0.5px; line-height:1.2; margin-bottom:6px;
   }
-  .service-card:hover{transform:translateY(-4px);}
-  .service-card-media{width:100%; aspect-ratio:4/3; overflow:hidden; background:var(--bg); border-bottom:1px solid var(--line);}
-  .service-card-media img{width:100%; height:100%; object-fit:cover; display:block;}
-  .service-card .body{padding:24px 22px;}
-  .service-num{font-size:13px; font-weight:800; color:var(--accent); display:block; margin-bottom:8px;}
-  .service-card h3{
-    font-size:18px; font-weight:700; letter-spacing:-0.3px; line-height:1.25;
-    min-height:46px; display:flex; align-items:flex-start;
+  .experience-row-text p{font-size:14px; color:var(--gray); font-weight:500; line-height:1.5; max-width:440px;}
+  .experience-row-media{
+    width:120px; height:88px; border-radius:14px; overflow:hidden; flex-shrink:0;
+    box-shadow:0 20px 40px rgba(0,0,0,0.35);
   }
-  .service-card p{font-size:13.5px; color:var(--gray); font-weight:500; margin-top:8px; line-height:1.5;}
-  .service-card .learn-more{display:inline-block; margin-top:12px; font-size:13px; font-weight:700; color:var(--accent-soft);}
+  .experience-row-media img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
+  .experience-row:hover .experience-row-media img{transform:scale(1.08);}
+  .experience-row-arrow{font-size:20px; color:#fff; opacity:0.35; flex-shrink:0; transition:opacity .2s, transform .2s;}
+  .experience-row:hover .experience-row-arrow{opacity:1; transform:translateX(4px);}
+  @media (max-width:700px){
+    .experience-row{gap:16px; padding:24px 2px;}
+    .experience-row:hover{padding-left:10px;}
+    .experience-row-left{gap:14px;}
+    .experience-row-media{width:72px; height:60px; border-radius:10px;}
+    .experience-row-arrow{display:none;}
+  }
 
   /* ================= EVENT TYPES ================= */
   .events-row{
@@ -334,7 +350,6 @@
     .bubble{display:none;}
     .hero-word{font-size:clamp(24px,8vw,44px);}
     .hero-bottom{padding-bottom:20px;}
-    .card-grid{grid-template-columns:repeat(2,1fr);}
     .events-row{grid-template-columns:repeat(2,1fr);}
     .stats-strip{grid-template-columns:repeat(2,1fr);}
   }
@@ -425,51 +440,61 @@
     <h2>Experiences</h2>
     <p>From the DJ booth to the photo booth to full brand takeovers — one team, every touchpoint.</p>
   </div>
-  <div class="card-grid">
-    <a class="service-card" href="brand-activations.html">
-      <div class="service-card-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/c4563c2acfea7680b78aeab9739fa2e04fb61caa/IMG_2213.jpg" alt="Brand Activations &amp; Event Marketing"></div>
-      <div class="body">
-        <span class="service-num">01</span>
-        <h3>Brand Activations &amp; Event Marketing</h3>
-        <p>Full-scale activations and marketing experiences designed and led by our team.</p>
-        <span class="learn-more">Learn more →</span>
+  <div class="experience-list">
+    <a class="experience-row" href="brand-activations.html">
+      <div class="experience-row-left">
+        <span class="experience-num">01</span>
+        <div class="experience-row-text">
+          <h3>Brand Activations &amp; Event Marketing</h3>
+          <p>Full-scale activations and marketing experiences designed and led by our team.</p>
+        </div>
       </div>
+      <div class="experience-row-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/c4563c2acfea7680b78aeab9739fa2e04fb61caa/IMG_2213.jpg" alt="Brand Activations &amp; Event Marketing"></div>
+      <span class="experience-row-arrow">→</span>
     </a>
-    <a class="service-card" href="dj-entertainment.html">
-      <div class="service-card-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/a906042982190279b60c6a4ad49a0538af28a328/1625514842.jpg" alt="DJ Entertainment"></div>
-      <div class="body">
-        <span class="service-num">02</span>
-        <h3>DJ Entertainment</h3>
-        <p>Professional DJs and MCs who read the room and keep every event moving.</p>
-        <span class="learn-more">Learn more →</span>
+    <a class="experience-row" href="dj-entertainment.html">
+      <div class="experience-row-left">
+        <span class="experience-num">02</span>
+        <div class="experience-row-text">
+          <h3>DJ Entertainment</h3>
+          <p>Professional DJs and MCs who read the room and keep every event moving.</p>
+        </div>
       </div>
+      <div class="experience-row-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/a906042982190279b60c6a4ad49a0538af28a328/1625514842.jpg" alt="DJ Entertainment"></div>
+      <span class="experience-row-arrow">→</span>
     </a>
-    <a class="service-card" href="equipment-rental.html">
-      <div class="service-card-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/b14acbefcaa6d06f3d867f284b278dff3642fff5/IMG_1678.JPG" alt="Equipment Rental"></div>
-      <div class="body">
-        <span class="service-num">03</span>
-        <h3>Equipment Rental</h3>
-        <p>Sound, lighting, and staging gear available for rent, delivered and set up.</p>
-        <span class="learn-more">Learn more →</span>
+    <a class="experience-row" href="equipment-rental.html">
+      <div class="experience-row-left">
+        <span class="experience-num">03</span>
+        <div class="experience-row-text">
+          <h3>Equipment Rental</h3>
+          <p>Sound, lighting, and staging gear available for rent, delivered and set up.</p>
+        </div>
       </div>
+      <div class="experience-row-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/b14acbefcaa6d06f3d867f284b278dff3642fff5/IMG_1678.JPG" alt="Equipment Rental"></div>
+      <span class="experience-row-arrow">→</span>
     </a>
-    <a class="service-card" href="photo-video-experiences.html">
-      <div class="service-card-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/46ccb0716af073e76fe4758b7061b9cf48eae304/IMG_0599.jpg" alt="Photo/Video Experiences"></div>
-      <div class="body">
-        <span class="service-num">04</span>
-        <h3>Photo/Video Experiences</h3>
-        <p>Photo booths, roaming video, and instant social content for guests.</p>
-        <span class="learn-more">Learn more →</span>
+    <a class="experience-row" href="photo-video-experiences.html">
+      <div class="experience-row-left">
+        <span class="experience-num">04</span>
+        <div class="experience-row-text">
+          <h3>Photo/Video Experiences</h3>
+          <p>Photo booths, roaming video, and instant social content for guests.</p>
+        </div>
       </div>
+      <div class="experience-row-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/46ccb0716af073e76fe4758b7061b9cf48eae304/IMG_0599.jpg" alt="Photo/Video Experiences"></div>
+      <span class="experience-row-arrow">→</span>
     </a>
-    <a class="service-card" href="retail-venue-installs.html">
-      <div class="service-card-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/9ef6ceb3f30a45cefa6e7549b55a870b9565bf16/1623294602.jpg" alt="Retail + Venue Installs"></div>
-      <div class="body">
-        <span class="service-num">05</span>
-        <h3>Retail + Venue Installs</h3>
-        <p>Permanent and pop-up photo booth installations for retail and venue partners.</p>
-        <span class="learn-more">Learn more →</span>
+    <a class="experience-row" href="retail-venue-installs.html">
+      <div class="experience-row-left">
+        <span class="experience-num">05</span>
+        <div class="experience-row-text">
+          <h3>Retail + Venue Installs</h3>
+          <p>Permanent and pop-up photo booth installations for retail and venue partners.</p>
+        </div>
       </div>
+      <div class="experience-row-media"><img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/9ef6ceb3f30a45cefa6e7549b55a870b9565bf16/1623294602.jpg" alt="Retail + Venue Installs"></div>
+      <span class="experience-row-arrow">→</span>
     </a>
   </div>
 </div>
