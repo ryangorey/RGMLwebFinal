@@ -64,7 +64,7 @@
   }
   .btn-outline-pill:hover{transform:translateY(-1px); box-shadow:0 14px 30px rgba(255,77,141,0.45);}
 
-  .nav-dropdown{position:relative; display:flex; align-items:center;}
+  .nav-dropdown{position:relative; display:flex; align-items:center; padding:22px 14px; margin:-22px -14px;}
   .nav-dropdown > a{display:inline-flex; align-items:center; gap:4px;}
   .nav-dropdown-menu{
     position:absolute; top:100%; left:50%; transform:translate(-50%,8px);
@@ -143,11 +143,13 @@
     max-width:1200px; margin:0 auto; display:grid; grid-template-columns:0.9fr 1.1fr;
     gap:56px; align-items:center;
   }
+  .detail-grid.reverse .detail-photo{order:2;}
+  .detail-grid.reverse .detail-text{order:1;}
   .detail-photo{border-radius:var(--radius-xl); overflow:hidden; box-shadow:0 30px 60px rgba(0,0,0,0.35);}
   .detail-photo img{width:100%; height:100%; object-fit:cover; aspect-ratio:4/5;}
   .detail-text h2{font-size:clamp(28px,3.6vw,42px); font-weight:800; letter-spacing:-1px; margin-bottom:18px;}
   .detail-text p{font-size:16px; color:var(--gray); font-weight:500; line-height:1.7; max-width:480px; margin-bottom:16px;}
-  @media (max-width:900px){ .detail-grid{grid-template-columns:1fr;} }
+  @media (max-width:900px){ .detail-grid, .detail-grid.reverse{grid-template-columns:1fr;} .detail-grid.reverse .detail-photo{order:0;} .detail-grid.reverse .detail-text{order:0;} }
 
   /* VIDEO SHOWCASE */
   .video-showcase{padding:20px 32px 70px; text-align:center;}
@@ -196,7 +198,7 @@
   <div class="page-hero-overlay"></div>
   <div class="nav-shell-outer">
     <div class="hero-nav">
-      <a class="hero-logo" href="rgml-redesign.html"><span class="logo-rgml">RGML</span></a>
+      <a class="hero-logo" href="index.html"><span class="logo-rgml">RGML</span></a>
       <div class="hero-nav-right">
         <div class="hero-nav-links">
           <div class="nav-dropdown">
@@ -219,7 +221,7 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="rgml-redesign.html">Home</a>
+      <a href="index.html">Home</a>
       <div class="mobile-services-row">
         <a href="services.html">Services</a>
         <button class="mobile-services-toggle" id="mobileServicesToggle" onclick="toggleMobileServices(event)" aria-label="Expand services menu">
@@ -272,6 +274,21 @@
   </div>
 </div>
 
+<!-- TRADE SHOW MARKETING -->
+<div class="detail">
+  <div class="detail-grid reverse">
+    <div class="detail-photo">
+      <img src="https://raw.githubusercontent.com/ryangorey/RGMLlogo/2696bbd816bc292ff01a882eb7e044b3ae9c4ae1/1656777062.jpg" alt="Photo experience on a trade show floor">
+    </div>
+    <div class="detail-text">
+      <span class="kicker">Trade Show Marketing</span>
+      <h2>Turn foot traffic into engagement.</h2>
+      <p>A photo experience gives your booth a reason for attendees to stop, instead of walking past. It draws a crowd, gets people interacting with your brand for more than a few seconds, and gives them a reason to linger while your team talks shop.</p>
+      <p>Every photo shared carries your branding out onto attendees' own social feeds, turning a single booth interaction into ongoing exposure long after the show floor closes — making it one of the most cost-effective lead-gen tools at any trade show.</p>
+    </div>
+  </div>
+</div>
+
 <!-- CTA -->
 <div class="cta-shell">
   <div class="cta">
@@ -296,7 +313,7 @@
     </div>
     <div class="footer-col">
       <h4>Company</h4>
-      <a href="rgml-redesign.html">Home</a>
+      <a href="index.html">Home</a>
       <a href="services.html">Services</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
