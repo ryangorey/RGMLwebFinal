@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Equipment Rental — RGML Entertainment</title>
+<meta name="description" content="Rent sound, lighting, and staging equipment from RGML Entertainment, delivered and set up by our team for a smooth, professional event.">
 <style>
   :root{
     --bg: #16140f;
@@ -62,7 +63,7 @@
   }
   .btn-outline-pill:hover{transform:translateY(-1px); box-shadow:0 14px 30px rgba(255,77,141,0.45);}
 
-  .nav-dropdown{position:relative; display:flex; align-items:center;}
+  .nav-dropdown{position:relative; display:flex; align-items:center; padding:22px 14px; margin:-22px -14px;}
   .nav-dropdown > a{display:inline-flex; align-items:center; gap:4px;}
   .nav-dropdown-menu{
     position:absolute; top:100%; left:50%; transform:translate(-50%,8px);
@@ -138,6 +139,22 @@
   .detail-text p{font-size:16px; color:var(--gray); font-weight:500; line-height:1.7; max-width:480px; margin-bottom:16px;}
   @media (max-width:900px){ .detail-grid{grid-template-columns:1fr;} }
 
+  /* STOCK CATEGORIES */
+  .stock-categories{padding:50px 32px 20px;}
+  .stock-categories-inner{max-width:1100px; margin:0 auto; text-align:center;}
+  .stock-categories-inner .kicker{margin-bottom:10px;}
+  .stock-categories-inner h2{font-size:clamp(26px,3.4vw,38px); font-weight:800; letter-spacing:-1px; margin-bottom:14px;}
+  .stock-categories-inner > p{max-width:560px; margin:0 auto 40px; color:var(--gray); font-size:15px; font-weight:500; line-height:1.6;}
+  .stock-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; text-align:left;}
+  .stock-card{
+    background:var(--card-bg); border:1px solid var(--line); border-radius:var(--radius-lg);
+    padding:26px 22px;
+  }
+  .stock-card h3{font-size:17px; font-weight:800; letter-spacing:-0.3px; margin-bottom:8px; color:#fff;}
+  .stock-card p{font-size:13.5px; color:var(--gray); font-weight:500; line-height:1.5;}
+  .stock-note{margin-top:28px; font-size:13.5px; color:var(--gray); font-weight:500;}
+  .stock-note a{color:var(--accent-soft); font-weight:700;}
+
   .cta-shell{padding:60px 24px 24px;}
   .cta{
     max-width:1300px; margin:0 auto; border-radius:var(--radius-xl);
@@ -167,7 +184,7 @@
 <div class="page-hero">
   <div class="nav-shell-outer">
     <div class="hero-nav">
-      <a class="hero-logo" href="rgml-redesign.html"><span class="logo-rgml">RGML</span></a>
+      <a class="hero-logo" href="index.html"><span class="logo-rgml">RGML</span></a>
       <div class="hero-nav-right">
         <div class="hero-nav-links">
           <div class="nav-dropdown">
@@ -190,7 +207,7 @@
       </div>
     </div>
     <div class="mobile-menu" id="mobileMenu">
-      <a href="rgml-redesign.html">Home</a>
+      <a href="index.html">Home</a>
       <div class="mobile-services-row">
         <a href="services.html">Services</a>
         <button class="mobile-services-toggle" id="mobileServicesToggle" onclick="toggleMobileServices(event)" aria-label="Expand services menu">
@@ -229,6 +246,42 @@
   </div>
 </div>
 
+<!-- STOCK CATEGORIES -->
+<div class="stock-categories">
+  <div class="stock-categories-inner">
+    <span class="kicker">What We Stock</span>
+    <h2>Gear across every category you need.</h2>
+    <p>We keep a rotating inventory across these categories. Exact availability varies by date and location, so reach out and we'll confirm what's on hand for your event.</p>
+    <div class="stock-grid">
+      <div class="stock-card">
+        <h3>Sound Systems</h3>
+        <p>PA speakers, subwoofers, wireless mics, and mixers scaled to rooms of any size.</p>
+      </div>
+      <div class="stock-card">
+        <h3>Lighting</h3>
+        <p>Uplighting, dance floor lighting, spotlights, and ambiance lighting for any venue.</p>
+      </div>
+      <div class="stock-card">
+        <h3>Staging &amp; Truss</h3>
+        <p>Modular staging, drape, and truss for stage builds, backdrops, and rigging.</p>
+      </div>
+      <div class="stock-card">
+        <h3>DJ Gear</h3>
+        <p>Turntables, controllers, booths, and DJ-specific rigs ready to plug in and play.</p>
+      </div>
+      <div class="stock-card">
+        <h3>Power &amp; Cabling</h3>
+        <p>Generators, power distros, and cabling to keep everything running safely.</p>
+      </div>
+      <div class="stock-card">
+        <h3>Photo Booth Add-Ons</h3>
+        <p>Backdrops, props, and lighting kits to round out a booth setup.</p>
+      </div>
+    </div>
+    <p class="stock-note">Don't see what you're looking for? <a href="contact.html">Ask us</a> — we can usually source it.</p>
+  </div>
+</div>
+
 <div class="cta-shell">
   <div class="cta">
     <span class="kicker" style="color:var(--accent-soft);">Ready When You Are</span>
@@ -251,7 +304,7 @@
     </div>
     <div class="footer-col">
       <h4>Company</h4>
-      <a href="rgml-redesign.html">Home</a>
+      <a href="index.html">Home</a>
       <a href="services.html">Services</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
