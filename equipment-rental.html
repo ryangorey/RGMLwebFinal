@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Equipment Rental — RGML Entertainment</title>
 <meta name="description" content="Rent sound, lighting, and staging equipment from RGML Entertainment, delivered and set up by our team for a smooth, professional event.">
+<!-- Goodshuffle Pro Website Integration — powers the live equipment catalog below.
+     The data-url key is a "Public Browser Key" (Goodshuffle's own term) meant to be
+     embedded in public page source; it is not a secret credential. -->
+<script type="module" src="https://unpkg.com/@goodshuffle/gspro-wc@0.5.7/dist/gspro-wc/gspro-wc.esm.js"></script>
+<script nomodule src="https://unpkg.com/@goodshuffle/gspro-wc@0.5.7/dist/gspro-wc/gspro-wc.js"></script>
+<gspro-wishlist-config data-url="https://data.goodshuffle.com/vendor/7VPYgDebYqx5Rj291Kfn7d8SwkD0gq"></gspro-wishlist-config>
 <style>
   :root{
     --bg: #16140f;
@@ -139,21 +145,43 @@
   .detail-text p{font-size:16px; color:var(--gray); font-weight:500; line-height:1.7; max-width:480px; margin-bottom:16px;}
   @media (max-width:900px){ .detail-grid{grid-template-columns:1fr;} }
 
-  /* STOCK CATEGORIES */
-  .stock-categories{padding:50px 32px 20px;}
-  .stock-categories-inner{max-width:1100px; margin:0 auto; text-align:center;}
-  .stock-categories-inner .kicker{margin-bottom:10px;}
-  .stock-categories-inner h2{font-size:clamp(26px,3.4vw,38px); font-weight:800; letter-spacing:-1px; margin-bottom:14px;}
-  .stock-categories-inner > p{max-width:560px; margin:0 auto 40px; color:var(--gray); font-size:15px; font-weight:500; line-height:1.6;}
-  .stock-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:16px; text-align:left;}
-  .stock-card{
-    background:var(--card-bg); border:1px solid var(--line); border-radius:var(--radius-lg);
-    padding:26px 22px;
+  /* EQUIPMENT CATALOG — Goodshuffle Pro Website Integration */
+  .catalog{padding:50px 32px 60px;}
+  .catalog-inner{max-width:1200px; margin:0 auto; text-align:center;}
+  .catalog-inner .kicker{margin-bottom:10px;}
+  .catalog-inner h2{font-size:clamp(26px,3.4vw,38px); font-weight:800; letter-spacing:-1px; margin-bottom:14px;}
+  .catalog-inner > p{max-width:560px; margin:0 auto 34px; color:var(--gray); font-size:15px; font-weight:500; line-height:1.6;}
+  .catalog-inner gspro-item-gallery{display:block; text-align:left;}
+
+  /* Theme Goodshuffle's widget to match the site. Selectors per Goodshuffle's
+     Colors & Typography docs (classes are stable, prefixed with gspro-). */
+  gspro-item-gallery, gspro-item-card, gspro-item-detail{
+    --gspro-font-family-secondary: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif !important;
   }
-  .stock-card h3{font-size:17px; font-weight:800; letter-spacing:-0.3px; margin-bottom:8px; color:#fff;}
-  .stock-card p{font-size:13.5px; color:var(--gray); font-weight:500; line-height:1.5;}
-  .stock-note{margin-top:28px; font-size:13.5px; color:var(--gray); font-weight:500;}
-  .stock-note a{color:var(--accent-soft); font-weight:700;}
+  .gspro-o-search > .gspro-o-button,
+  .gspro-c-item-gallery__toggle-filters,
+  .gspro-c-item-gallery__toggle-category,
+  button.gspro-o-button--primary{
+    background:var(--accent) !important; color:#fff !important; border-radius:var(--radius-pill) !important;
+  }
+  button.gspro-o-button--primary:hover{background:var(--accent-soft) !important;}
+  .gspro-o-category{color:var(--ink) !important;}
+  .gspro-u-badge{color:var(--accent-soft) !important;}
+  gspro-item-card{background:var(--card-bg) !important; border:1px solid var(--line) !important; border-radius:var(--radius-lg) !important;}
+  gspro-item-card:hover{background:#262219 !important;}
+  gspro-item-card .gspro-o-card__title{color:#fff !important;}
+  gspro-item-card .gspro-o-card__subtitle{color:var(--gray) !important;}
+  gspro-item-detail .gspro-c-item-detail__title{color:#fff !important;}
+
+  /* Per RGML's request: no price shown, no add-to-quote/wishlist flow yet —
+     visitors browse and reach out via the Contact page. Both are easy to
+     re-enable later by deleting this rule block. */
+  [class*="price" i], [class*="Price" i],
+  gspro-item-card .gspro-o-card__add,
+  .gspro-c-item-card__add,
+  gspro-wishlist{
+    display:none !important;
+  }
 
   .cta-shell{padding:60px 24px 24px;}
   .cta{
@@ -246,39 +274,13 @@
   </div>
 </div>
 
-<!-- STOCK CATEGORIES -->
-<div class="stock-categories">
-  <div class="stock-categories-inner">
-    <span class="kicker">What We Stock</span>
-    <h2>Gear across every category you need.</h2>
-    <p>We keep a rotating inventory across these categories. Exact availability varies by date and location, so reach out and we'll confirm what's on hand for your event.</p>
-    <div class="stock-grid">
-      <div class="stock-card">
-        <h3>Sound Systems</h3>
-        <p>PA speakers, subwoofers, wireless mics, and mixers scaled to rooms of any size.</p>
-      </div>
-      <div class="stock-card">
-        <h3>Lighting</h3>
-        <p>Uplighting, dance floor lighting, spotlights, and ambiance lighting for any venue.</p>
-      </div>
-      <div class="stock-card">
-        <h3>Staging &amp; Truss</h3>
-        <p>Modular staging, drape, and truss for stage builds, backdrops, and rigging.</p>
-      </div>
-      <div class="stock-card">
-        <h3>DJ Gear</h3>
-        <p>Turntables, controllers, booths, and DJ-specific rigs ready to plug in and play.</p>
-      </div>
-      <div class="stock-card">
-        <h3>Power &amp; Cabling</h3>
-        <p>Generators, power distros, and cabling to keep everything running safely.</p>
-      </div>
-      <div class="stock-card">
-        <h3>Photo Booth Add-Ons</h3>
-        <p>Backdrops, props, and lighting kits to round out a booth setup.</p>
-      </div>
-    </div>
-    <p class="stock-note">Don't see what you're looking for? <a href="contact.html">Ask us</a> — we can usually source it.</p>
+<!-- EQUIPMENT CATALOG (Goodshuffle Pro) -->
+<div class="catalog" id="catalog">
+  <div class="catalog-inner">
+    <span class="kicker">Browse Our Inventory</span>
+    <h2>What we stock, in detail.</h2>
+    <p>Explore our current rental inventory by category. Click any item for photos and a full description — reach out for pricing and availability.</p>
+    <gspro-item-gallery></gspro-item-gallery>
   </div>
 </div>
 
